@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import "./richText.scss";
 import { Element, ErrorObject, Answers } from "@/app/(authenticated)/app/types";
 

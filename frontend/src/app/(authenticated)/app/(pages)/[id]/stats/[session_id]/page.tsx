@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import SkeletonLoader from "@/components/layout/loading/skeletonLoader";
 import AccessDenied from "@/components/access-denied";
 import axiosInstance from "@/utils/axiosInstance";
@@ -24,12 +24,11 @@ interface Message {
 export default function ConversationDetailPage({ 
   params 
 }: { 
-  params: { id: string; session_id: string } 
+  params: Promise<{ id: string; session_id: string }>
 }) {
+  const { id: hashId, session_id: sessionId } = use(params);
   const [dataLoading, setDataLoading] = useState(true);
   const [conversation, setConversation] = useState<any>(null);
-  const hashId = params.id;
-  const sessionId = params.session_id;
 
   const { shellLoading, isAuthorized } = useMicroappAccess(hashId, "owner");
   const fetchSeq = useRef(0);

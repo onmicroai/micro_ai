@@ -64,7 +64,7 @@ Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`
 |---------|------|
 | `db` | PostgreSQL 17 with pgvector extension |
 | `web` | Django + Uvicorn (ASGI), port 8000 |
-| `frontend` | Next.js 14, port 3000 (internal) |
+| `frontend` | Next.js 16, port 3000 (internal) |
 | `om-litellm` | LiteLLM proxy, port 8008 — all LLM calls go through here |
 | `nginx` | Reverse proxy on port 80 routing to frontend + backend |
 | `theme-cron` | Runs `generate_app_themes` management command daily |
@@ -101,7 +101,7 @@ Django app using DRF + `dj-rest-auth` + `allauth` for auth (JWT via `simplejwt`,
 
 ### Frontend (`frontend/src/`)
 
-Next.js 14 App Router. UI uses shadcn/ui components (Radix UI primitives + Tailwind), Zustand for client state, `react-hook-form` + Zod for forms.
+Next.js 16 App Router (React 19). UI uses shadcn/ui components (Radix UI primitives + Tailwind), Zustand for client state, `react-hook-form` + Zod for forms.
 
 **Route groups:**
 - `(public)/` — unauthenticated pages: homepage, library, about, pricing, accounts

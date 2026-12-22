@@ -1,5 +1,6 @@
 "use client";
 
+import { use } from "react";
 import { ToastContainer } from "react-toastify";
 import AccessDenied from "@/components/access-denied";
 import SkeletonLoader from "@/components/layout/loading/skeletonLoader";
@@ -10,9 +11,10 @@ export default function EmbedLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
-  const { shellLoading, isAuthorized } = useMicroappAccess(params.id, "embed");
+  const { id } = use(params);
+  const { shellLoading, isAuthorized } = useMicroappAccess(id, "embed");
 
   if (shellLoading) {
     return (

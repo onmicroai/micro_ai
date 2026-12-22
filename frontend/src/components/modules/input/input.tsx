@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import { Controller } from "react-hook-form";
 import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import { InputProps } from "./input.types";

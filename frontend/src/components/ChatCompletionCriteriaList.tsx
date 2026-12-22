@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown, Circle, Loader2 } from "lucide-react";
 import { CompletionCriterion } from "@/app/(authenticated)/app/types";
 import { cn } from "@/utils/cn";

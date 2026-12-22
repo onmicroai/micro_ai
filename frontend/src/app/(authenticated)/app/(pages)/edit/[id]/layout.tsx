@@ -1,5 +1,6 @@
 "use client";
 
+import { use } from "react";
 import { ToastContainer } from "react-toastify";
 import SkeletonLoader from "@/components/layout/loading/skeletonLoader";
 import { useAuth } from "@/context/AuthContext";
@@ -15,10 +16,10 @@ export default function EditLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
   const router = useRouter();
-  const { id } = params;
+  const { id } = use(params);
   const { isAuthenticated } = useAuth();
   const { shellLoading, isAuthorized } = useMicroappAccess(id, "edit");
 

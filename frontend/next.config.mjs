@@ -18,6 +18,11 @@ const nextConfig = {
     loaderFile: './image_loader.js',
   },
   distDir: '.next',
+  // Stop `next dev` from generating an AGENTS.md; CLAUDE.md is maintained by hand.
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   sassOptions: {
     includePaths: ['./src/styles'],
   }

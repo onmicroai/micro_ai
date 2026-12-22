@@ -110,7 +110,7 @@ export function ScoreAnalysisSection({ hashId, canLoad }: ScoreAnalysisProps) {
         } else if (d.versions?.length) {
           setVersionId(String(d.versions[d.versions.length - 1].id));
         }
-      } catch (e: unknown) {
+      } catch {
         setError("Could not load score analysis.");
         setData(null);
       } finally {

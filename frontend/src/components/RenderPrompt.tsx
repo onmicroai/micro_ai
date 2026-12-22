@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import { useState } from "react";
 import { Prompt } from "@/app/(authenticated)/app/types";
 import AIPromptQuestion from "./QuestionTypes/AIPromptQuestion";
 import evaluateVisibility from "@/utils//evaluateVisibility";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { use, useEffect, useState, useCallback } from "react";
 import SkeletonLoader from "@/components/layout/loading/skeletonLoader";
 import { toast } from "react-toastify";
 import CurrentElementFlow from "@/components/CurrentElementFlowV2";
@@ -20,19 +20,20 @@ import { getContinuationChatKey } from "@/utils/continuationChatKey";
 const EMBED_RESTART_MESSAGE_TYPE = "microai-embed-restart";
 
 type PageParams = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
 const EmbeddedSurveyDisplay = ({ params }: PageParams) => {
+  const { id } = use(params);
   const searchParams = useSearchParams();
   const launchId = searchParams.get("lid");
   const [showThankYouMessage, setShowThankYouMessage] = useState(false);
   const [flowKey, setFlowKey] = useState(0);
   const { user } = useUserStore();
   const userId = user?.id ?? null;
-  const hashId = params.id?.toString() || "";
+  const hashId = id?.toString() || "";
   const {
     surveyJson,
     loading,

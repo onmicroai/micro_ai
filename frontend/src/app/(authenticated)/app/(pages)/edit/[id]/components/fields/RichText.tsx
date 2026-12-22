@@ -422,7 +422,7 @@ export const RichText = ({ value, onChange, microappId }: EditorProps) => {
       const left = imageRect.left - editorRect.left + 17;
       
       setFloatingButtonPosition({ top, left });
-    } catch (error) {
+    } catch {
       // If positioning fails, hide the button
       setFloatingButtonPosition(null);
     }

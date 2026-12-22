@@ -1,6 +1,5 @@
 "use client";
 
-import React from 'react';
 import { Icon } from '@iconify/react';
 import Image from 'next/image';
 import { getPromoMonogram } from '@/utils/getPromoMonogram';

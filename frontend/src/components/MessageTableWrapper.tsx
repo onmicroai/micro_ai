@@ -1,4 +1,3 @@
-import React from 'react';
 
 interface TableWrapperProps {
   node?: any;

@@ -12,11 +12,11 @@ import {
 } from "@/app/(authenticated)/app/types";
 import evaluateVisibility from "@/utils/evaluateVisibility";
 import { sendPromptsUtil } from "@/utils/sendPrompts";
-import { LiveAudioVisualizer } from "react-audio-visualize";
 import {
-  AudioRecorder as VoiceRecorder,
-  useAudioRecorder,
-} from "react-audio-voice-recorder";
+  LiveWaveform,
+  VoiceRecorder,
+  useVoiceRecorder,
+} from "@/components/VoiceRecorder";
 import {
   ArrowDown,
   Bot,
@@ -253,7 +253,9 @@ const ChatQuestion: React.FC<ChatQuestionProps> = ({
   const inputAreaRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
-  const recorder = useAudioRecorder();
+  const recorder = useVoiceRecorder((blob) => {
+    void handleRecordingComplete(blob);
+  });
   const store = useConversationStore();
   const hasInteractedRef = useRef(false);
   const shouldAutoScrollRef = useRef(true);
@@ -1008,18 +1010,7 @@ const ChatQuestion: React.FC<ChatQuestionProps> = ({
               {recorder.isRecording ? (
                 <div className="min-w-0 flex-1 overflow-hidden rounded-lg p-2">
                   {recorder.mediaRecorder && (
-                    <LiveAudioVisualizer
-                      mediaRecorder={recorder.mediaRecorder}
-                      width={600}
-                      height={24}
-                      barWidth={4}
-                      gap={2}
-                      barColor="rgb(99, 102, 241)"
-                      fftSize={1024}
-                      maxDecibels={-20}
-                      minDecibels={-80}
-                      smoothingTimeConstant={0.8}
-                    />
+                    <LiveWaveform mediaRecorder={recorder.mediaRecorder} />
                   )}
                 </div>
               ) : (
@@ -1063,22 +1054,9 @@ const ChatQuestion: React.FC<ChatQuestionProps> = ({
                     className={cn(
                       "flex h-10 flex-shrink-0 items-center",
                       isTtsBusy && "pointer-events-none opacity-40",
-                      recorder.isRecording &&
-                        "[&_.audio-recorder-mic]:hidden [&_.audio-recorder-status]:hidden [&_.recording]:!w-auto",
                     )}
                   >
-                    <VoiceRecorder
-                      onRecordingComplete={handleRecordingComplete}
-                      recorderControls={recorder}
-                      downloadFileExtension="webm"
-                      showVisualizer={false}
-                      classes={{
-                        AudioRecorderClass:
-                          "!p-0 !bg-transparent !shadow-none hover:!bg-gray-100 !rounded-lg",
-                        AudioRecorderPauseResumeClass: "!p-2",
-                        AudioRecorderDiscardClass: "!p-2",
-                      }}
-                    />
+                    <VoiceRecorder controls={recorder} />
                   </div>
                 </>
               )}

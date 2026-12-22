@@ -25,7 +25,7 @@ interface RubricAIModalProps {
   rubricText: string;
   setRubricText: (val: string) => void;
   uploadedFiles: File[];
-  fileInputRef: React.RefObject<HTMLInputElement>;
+  fileInputRef: React.RefObject<HTMLInputElement | null>;
   removeFile: (index: number) => void;
   triggerFileInput: () => void;
   handleFileSelect: (e: React.ChangeEvent<HTMLInputElement>) => void;
