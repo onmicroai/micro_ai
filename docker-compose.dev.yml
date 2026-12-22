@@ -25,7 +25,7 @@ services:
       - POSTGRES_USER=${DATABASE_USER}
       - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     restart: unless-stopped
     networks:
       micronet:
@@ -101,15 +101,24 @@ services:
 
   litellm:
     profiles: [app]
-    image: ghcr.io/berriai/litellm-database:v1.106.5
+    image: ghcr.io/berriai/litellm-database:v1.108.33-lts
     container_name: litellm
     ports:
-      - "4000:4000"
-    env_file:
-      - ./.env
+      - "127.0.0.1:4000:4000"
+    # Only what LiteLLM needs (12/21/2026 hardening after nw-stem incident; was env_file: ./.env)
     environment:
       - REDIS_HOST=redis
       - REDIS_PASSWORD=${REDIS_PASSWORD:?REDIS_PASSWORD must be set}
+      - LITELLM_MASTER_KEY=${LITELLM_MASTER_KEY}
+      - LITELLM_SALT_KEY=${LITELLM_SALT_KEY}
+      - LITELLM_DATABASE_URL=${LITELLM_DATABASE_URL}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - TAVILY_API_KEY=${TAVILY_API_KEY}
+      - TYPESAFE_API_KEY=${TYPESAFE_API_KEY}
+      - STORE_MODEL_IN_DB=${STORE_MODEL_IN_DB}
+      - DATABASE_URL=${LITELLM_DATABASE_URL}
     # config.override.yaml is used instead of config.yaml when that file exists.
     volumes:
       - ./litellm:/litellm-config:ro

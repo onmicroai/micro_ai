@@ -131,7 +131,7 @@ if [ "$REALM_EXISTS" = "1" ]; then
   jq 'del(.clients) | del(.components) | del(.identityProviders)' "$RENDERED" | kc update "realms/${KEYCLOAK_REALM}" -f -
 else
   echo "Realm '${KEYCLOAK_REALM}' does not exist — creating (clients, protocol mappers, components, and identity providers included)."
-  kc create realms -f "$RENDERED"
+  kc create realms -f - < "$RENDERED"
   echo "Realm import complete."
   exit 0
 fi
