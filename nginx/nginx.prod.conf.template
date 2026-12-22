@@ -45,6 +45,8 @@ server {
     # ✅ Allow iframe embedding ONLY for /app/embed/ paths
     location ~ ^/app/embed/ {
         proxy_pass http://frontend:3000;
+        # Internal Next.js header; never accept it from clients (CVE-2025-29927).
+        proxy_set_header x-middleware-subrequest "";
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -141,6 +143,8 @@ server {
 
     location / {
         proxy_pass http://frontend:3000;
+        # Internal Next.js header; never accept it from clients (CVE-2025-29927).
+        proxy_set_header x-middleware-subrequest "";
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
