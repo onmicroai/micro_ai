@@ -8,3 +8,5 @@ db_data/
 # Downloaded by keycloak/fetch-provider.sh — pinned by checksum in that
 # script, not tracked as a binary in git.
 keycloak/providers/
+forensics/
+.DS_Store
