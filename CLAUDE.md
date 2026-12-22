@@ -34,10 +34,10 @@ Access points when running:
 ### Frontend (inside the container or locally)
 
 ```bash
-npm run dev         # Next.js dev server
-npm run build       # production build
-npm run lint        # ESLint
-npm run typecheck   # tsc --noEmit
+yarn dev            # Next.js dev server
+yarn build          # production build
+yarn lint           # ESLint
+yarn typecheck      # tsc --noEmit
 ```
 
 ### Playwright E2E Tests
@@ -45,8 +45,8 @@ npm run typecheck   # tsc --noEmit
 Tests live in `playwright/`. Config at `playwright/playwright.config.ts`. Requires a `.env` or `.env.local` file with `TEST_BASE_URL` and credentials.
 
 ```bash
-npx playwright test                          # run all tests
-npx playwright test tests/foo.spec.ts        # run a single file
+yarn playwright test                         # run all tests
+yarn playwright test tests/foo.spec.ts       # run a single file
 ```
 
 ### Commit Message Convention

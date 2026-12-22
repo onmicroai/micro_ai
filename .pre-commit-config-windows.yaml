@@ -14,7 +14,7 @@ repos:
     hooks:
       - id: frontend-checks
         name: Frontend Checks
-        entry: cmd.exe /c "cd frontend && npm run lint"
+        entry: cmd.exe /c "cd frontend && yarn lint"
         language: system
         files: ^frontend/.*\.(js|jsx|ts|tsx)$
         pass_filenames: false

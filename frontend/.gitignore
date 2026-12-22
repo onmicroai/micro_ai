@@ -5,6 +5,8 @@
 /.pnp
 .pnp.js
 .yarn/install-state.gz
+# This project uses Yarn; yarn.lock is the only lockfile
+/package-lock.json
 
 # testing
 /coverage
